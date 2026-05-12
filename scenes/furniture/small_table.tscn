@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://c41sybety2v4i"]
+
+[ext_resource type="Texture2D" uid="uid://c2f4yvso3l1br" path="res://assets/buildings/horizontal_table.png" id="1_yj0f2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_djxfo"]
+size = Vector2(30, 8)
+
+[node name="SmallTable" type="Node2D" unique_id=1350436629]
+z_index = 1
+
+[node name="tableBody" type="StaticBody2D" parent="." unique_id=621091471]
+
+[node name="tableBack" type="Sprite2D" parent="tableBody" unique_id=594221463]
+z_index = 1
+position = Vector2(0, -4)
+texture = ExtResource("1_yj0f2")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 8)
+
+[node name="tableFront" type="Sprite2D" parent="tableBody" unique_id=1636134262]
+z_index = -1
+position = Vector2(0, 4)
+texture = ExtResource("1_yj0f2")
+region_enabled = true
+region_rect = Rect2(0, 8, 32, 8)
+
+[node name="tableCollision" type="CollisionShape2D" parent="tableBody" unique_id=237392208]
+z_index = 2
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_djxfo")

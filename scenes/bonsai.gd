@@ -2,7 +2,7 @@ extends Node2D
 
 class_name BonsaiController
 
-@onready var bonsai_sprite: Sprite2D = $StaticBody2D/Sprite2D 
+@onready var bonsai_sprite: Sprite2D = $bonsaiBody/bonsaiSprite
 
 @export var bonsai: bonsaiData = preload("res://bonsai/ficusBonsai.tres").duplicate()
 
@@ -35,13 +35,13 @@ func changeStage():
 		bonsai_sprite.region_rect = Rect2(32, 0, 16, 16)
 
 func pickup(player):
-	var collision: CollisionShape2D = $StaticBody2D/CollisionShape2D
+	var collision: CollisionShape2D = $bonsaiBody/bonsaiCollision
 	collision.set_deferred("disabled", true)
 	reparent(player.get_node("HoldPoint"))
 	position = Vector2.ZERO
 	
 func drop(player):
-	var collision: CollisionShape2D = $StaticBody2D/CollisionShape2D
+	var collision: CollisionShape2D = $bonsaiBody/bonsaiCollision
 	var old_position = player.position
 	reparent(player.get_parent())
 	position = old_position + Vector2(0,-20)

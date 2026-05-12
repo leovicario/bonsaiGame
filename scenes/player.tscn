@@ -67,3 +67,7 @@ shape = SubResource("CircleShape2D_g2els")
 ignore_rotation = false
 zoom = Vector2(3, 3)
 limit_enabled = false
+
+[node name="tool" type="Sprite2D" parent="." unique_id=1150777912]
+z_index = 3
+position = Vector2(-14, 0)

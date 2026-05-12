@@ -3,6 +3,7 @@ extends CharacterBody2D
 @export var speed : float = 100.0
 
 @onready var interaction_area = $InteractionArea
+@onready var tool = $tool
 
 var hasBonsai = false
 var bonsai = null

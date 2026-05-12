@@ -2,6 +2,7 @@ extends Resource
 class_name bonsaiData
 
 enum Stage { SEEDLING, YOUNG, MATURE }
+enum LeafType { EVERGREEN, DECIDUOUS, CONIFEROUS, FLOWERING }
 
 @export var sprite: Texture2D
 @export var species: String = "Bonsai"
@@ -10,6 +11,7 @@ enum Stage { SEEDLING, YOUNG, MATURE }
 @export_range(0, 100, 1) var water: float = 50
 @export_range(0, 100, 1) var health: float = 100
 @export var stage: Stage = Stage.SEEDLING
+@export var leafType : LeafType = LeafType.EVERGREEN
 @export_range(0,100,1) var growth: float = 0
 
 @export var data: bonsaiData

@@ -39,10 +39,12 @@ func activeSlot():
 		
 	if active_slot == 0:
 			hotbar1.scale = Vector2(1.1,1.1)
+			GameManager.player.tool.texture = watering_can.icon
 	else: hotbar1.scale = Vector2(1,1)
 	
 	if active_slot == 1:
 			hotbar2.scale = Vector2(1.1,1.1)
+			GameManager.player.tool.texture = scissors.icon
 	else: hotbar2.scale = Vector2(1,1)
 
 func waterCan():
