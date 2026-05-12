@@ -65,7 +65,7 @@ shape = SubResource("CircleShape2D_g2els")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=704357503]
 ignore_rotation = false
-zoom = Vector2(3, 3)
+zoom = Vector2(2, 2)
 limit_enabled = false
 
 [node name="tool" type="Sprite2D" parent="." unique_id=1150777912]

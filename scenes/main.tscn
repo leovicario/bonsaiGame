@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dftrpkfy22rxb" path="res://scenes/player.tscn" id="1_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://dhit85uccnv5r" path="res://scenes/bonsai.tscn" id="2_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://dhkiabsfmsxlg" path="res://scenes/shippingBox.tscn" id="3_tipki"]
+[ext_resource type="Texture2D" uid="uid://b3qjarpu102ku" path="res://assets/environment/fence.png" id="4_jkv2x"]
 [ext_resource type="Texture2D" uid="uid://c5f8eltxsrs7d" path="res://assets/tilesheet/main-tilesheet_0001.png" id="5_tefeu"]
 [ext_resource type="PackedScene" uid="uid://cncwo4vpexoth" path="res://UI/moneyUI.tscn" id="5_tipki"]
 [ext_resource type="Texture2D" uid="uid://cvihr0xveigl1" path="res://assets/tilesheet/main-tilesheet_0002.png" id="6_o6xl0"]
@@ -14,6 +15,31 @@
 [ext_resource type="Texture2D" uid="uid://dkvs51ywi8ggx" path="res://assets/buildings/big_table.png" id="11_ya4ey"]
 [ext_resource type="Script" uid="uid://5mmqj7fa6ohg" path="res://bonsai/bonsaiData.gd" id="13_a8y0u"]
 [ext_resource type="PackedScene" uid="uid://thjqc4ivgahd" path="res://scenes/environment/tree.tscn" id="13_trceg"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jbj1t"]
+texture = ExtResource("4_jkv2x")
+0:0/0 = 0
+0:0/0/z_index = 1
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, -5.8454094, -7.0052643, -5.4316177, -7.0052643, 8, 8, 4.682274)
+1:0/0 = 0
+1:0/0/z_index = 1
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 4.82456, 8, -5.485695, -8, -5.495805, -8, 4.7662544)
+2:0/0 = 0
+2:0/0/z_index = 1
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -4.7295666, 8, -4.7295666, 8, 8, -8, 4.82456)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.9149113, -8, -6.8793716, -8, -6.9149113, 8, -2.93647, 8, -2.9483032, -8)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(4.176758, 8, 4.1952705, -8, 8, -8, 8, 8)
+0:2/0 = 0
+0:2/0/z_index = 4
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-7.0480537, 6.1670475, 8, 6.1670475, 8, -2.2482376, -6.9641495, -2.3073997)
+1:2/0 = 0
+1:2/0/z_index = 4
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 5.935339, 8, 5.935339, 8, -2.6978807, -8, -2.607952)
+2:2/0 = 0
+2:2/0/z_index = 4
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 5.935339, 8, 5.935339, 8, -2.6978807, -8, -2.607952)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tipki"]
 texture = ExtResource("5_tefeu")
@@ -170,6 +196,7 @@ physics_layer_0/collision_layer = 3
 physics_layer_0/collision_mask = 0
 sources/1 = SubResource("TileSetAtlasSource_tipki")
 sources/2 = SubResource("TileSetAtlasSource_85g3d")
+sources/0 = SubResource("TileSetAtlasSource_jbj1t")
 
 [sub_resource type="Resource" id="Resource_jkv2x"]
 script = ExtResource("13_a8y0u")
@@ -210,7 +237,7 @@ tile_set = SubResource("TileSet_sugp2")
 occlusion_enabled = false
 
 [node name="Objects" type="TileMapLayer" parent="." unique_id=515521028]
-tile_map_data = PackedByteArray("AAAXAA4AAQAFAAQAAAAbAAsAAQAFAAQAAAAXAAgAAQAFAAQAAAAfAAcAAQAGAAQAAAASAA4AAQAEAAQAAAANAAoAAQAGAAQAAAARAAcAAQAGAAQAAAAeAA0AAQAEAAUAAAAeAA4AAQAEAAYAAAAeAA8AAQAEAAcAAAAfAA0AAQAFAAUAAAAfAA4AAQAFAAYAAAAfAA8AAQAFAAcAAAAgAA0AAQAGAAUAAAAgAA4AAQAGAAYAAAAgAA8AAQAGAAcAAAASAAsAAQAEAAQAAAASAAwAAQAEAAQAAAASAA0AAQAEAAQAAAATAAsAAQAEAAQAAAATAAwAAQAEAAQAAAATAA0AAQAEAAQAAAAUAAsAAQAEAAQAAAAUAAwAAQAEAAQAAAAUAA0AAQAEAAQAAAAVAAsAAQAEAAQAAAAVAAwAAQAEAAQAAAAVAA0AAQAEAAQAAAASAAoAAQAFAAQAAAATAAoAAQAEAAQAAAAUAAoAAQAEAAQAAAAVAAoAAQAEAAQAAAARAAoAAQAEAAQAAAARAAsAAQAEAAQAAAARAAwAAQAEAAQAAAARAA0AAQAEAAQAAAARAA4AAQAEAAQAAAATAA4AAQAEAAQAAAAUAA4AAQAEAAQAAAAVAA4AAQAEAAQAAAAWAA4AAQAEAAQAAAAWAA0AAQAEAAQAAAAWAAwAAQAEAAQAAAAWAAsAAQAEAAQAAAAWAAoAAQAEAAQAAAARAA8AAQAGAAQAAAAcAAgAAQAGAAQAAAAdABAAAQAGAAQAAAAZAAwAAQAFAAQAAAAVAAUAAQAFAAQAAAAiAAsAAQAFAAQAAAAMAA4AAQAFAAQAAAA=")
+tile_map_data = PackedByteArray("AAAXAA4AAQAFAAQAAAAbAAsAAQAFAAQAAAAXAAgAAQAFAAQAAAAfAAcAAQAGAAQAAAASAA4AAQAEAAQAAAANAAoAAAAAAAEAAAARAAcAAQAGAAQAAAAeAA0AAQAEAAUAAAAeAA4AAQAEAAYAAAAeAA8AAQAEAAcAAAAfAA0AAQAFAAUAAAAfAA4AAQAFAAYAAAAfAA8AAQAFAAcAAAAgAA0AAQAGAAUAAAAgAA4AAQAGAAYAAAAgAA8AAQAGAAcAAAASAAsAAQAEAAQAAAASAAwAAQAEAAQAAAASAA0AAQAEAAQAAAATAAsAAQAEAAQAAAATAAwAAQAEAAQAAAATAA0AAQAEAAQAAAAUAAsAAQAEAAQAAAAUAAwAAQAEAAQAAAAUAA0AAQAEAAQAAAAVAAsAAQAEAAQAAAAVAAwAAQAEAAQAAAAVAA0AAQAEAAQAAAASAAoAAQAFAAQAAAATAAoAAQAEAAQAAAAUAAoAAQAEAAQAAAAVAAoAAQAEAAQAAAARAAoAAQAEAAQAAAARAAsAAQAEAAQAAAARAAwAAQAEAAQAAAARAA0AAQAEAAQAAAARAA4AAQAEAAQAAAATAA4AAQAEAAQAAAAUAA4AAQAEAAQAAAAVAA4AAQAEAAQAAAAWAA4AAQAEAAQAAAAWAA0AAQAEAAQAAAAWAAwAAQAEAAQAAAAWAAsAAQAEAAQAAAAWAAoAAQAEAAQAAAARAA8AAQAGAAQAAAAcAAgAAQAGAAQAAAAdABAAAQAGAAQAAAAZAAwAAQAFAAQAAAAVAAUAAQAFAAQAAAAiAAsAAQAFAAQAAAAMAA4AAQAFAAQAAAAQABUAAAABAAIAAAARABUAAAABAAIAAAASABUAAAABAAIAAAATABUAAAABAAIAAAAUABUAAAABAAIAAAAVABUAAAABAAIAAAAWABUAAAABAAIAAAAXABUAAAABAAIAAAAYABUAAAABAAIAAAAZABUAAAABAAIAAAAaABUAAAABAAIAAAAbABUAAAABAAIAAAAcABUAAAABAAIAAAAdABUAAAABAAIAAAAeABUAAAABAAIAAAAfABUAAAABAAIAAAAgABUAAAABAAIAAAAhABUAAAABAAIAAAAiABUAAAABAAIAAAAjABUAAAACAAIAAAAjABQAAAACAAEAAAAjABMAAAACAAEAAAAjABIAAAACAAEAAAAjABEAAAACAAEAAAAjABAAAAACAAEAAAAjAA8AAAACAAEAAAAjAA4AAAACAAEAAAAjAA0AAAACAAEAAAAjAAwAAAACAAEAAAAjAAsAAAACAAEAAAAjAAoAAAACAAEAAAAjAAkAAAACAAEAAAAjAAgAAAACAAEAAAAjAAcAAAACAAEAAAAjAAYAAAACAAAAAAAiAAYAAAABAAAAAAAhAAYAAAABAAAAAAAgAAYAAAABAAAAAAAfAAYAAAABAAAAAAAeAAYAAAABAAAAAAAdAAYAAAABAAAAAAAcAAYAAAABAAAAAAAbAAYAAAABAAAAAAAaAAYAAAABAAAAAAAZAAYAAAABAAAAAAAYAAYAAAABAAAAAAAXAAYAAAABAAAAAAAWAAYAAAABAAAAAAAVAAYAAAABAAAAAAAUAAYAAAABAAAAAAATAAYAAAABAAAAAAASAAYAAAABAAAAAAARAAYAAAABAAAAAAAQAAYAAAABAAAAAAAPAAYAAAABAAAAAAAOAAYAAAABAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAEAAAANAAgAAAAAAAEAAAANAAkAAAAAAAEAAAANAAsAAAAAAAEAAAANAAwAAAAAAAEAAAANAA0AAAAAAAEAAAANAA4AAAAAAAEAAAANAA8AAAAAAAEAAAANABAAAAAAAAEAAAANABEAAAAAAAEAAAANABIAAAAAAAEAAAANABMAAAAAAAEAAAANABQAAAAAAAEAAAANABUAAAAAAAIAAAAOABUAAAABAAIAAAAPABUAAAABAAIAAAA=")
 tile_set = SubResource("TileSet_sugp2")
 
 [node name="Garden" type="Node2D" parent="." unique_id=809820525]
@@ -272,63 +299,69 @@ bonsai = SubResource("Resource_jkv2x")
 [node name="Tree" parent="Garden/trees" unique_id=591708987 instance=ExtResource("13_trceg")]
 light_mask = 3
 visibility_layer = 3
+position = Vector2(-24, 8)
 
 [node name="Tree2" parent="Garden/trees" unique_id=742214982 instance=ExtResource("13_trceg")]
 light_mask = 3
 visibility_layer = 3
-position = Vector2(-56, 32)
+position = Vector2(-80, 16)
 
 [node name="Tree3" parent="Garden/trees" unique_id=1652705686 instance=ExtResource("13_trceg")]
 light_mask = 3
 visibility_layer = 3
-position = Vector2(-56, 88)
+position = Vector2(-72, 80)
 
 [node name="Tree4" parent="Garden/trees" unique_id=797956446 instance=ExtResource("13_trceg")]
 light_mask = 3
 visibility_layer = 3
-position = Vector2(-56, 152)
+position = Vector2(-80, 144)
+
+[node name="Tree14" parent="Garden/trees" unique_id=1733174563 instance=ExtResource("13_trceg")]
+light_mask = 3
+visibility_layer = 3
+position = Vector2(-120, 184)
 
 [node name="Tree5" parent="Garden/trees" unique_id=191702702 instance=ExtResource("13_trceg")]
 light_mask = 3
 visibility_layer = 3
-position = Vector2(-32, 208)
+position = Vector2(-72, 208)
 
 [node name="Tree6" parent="Garden/trees" unique_id=140525098 instance=ExtResource("13_trceg")]
 light_mask = 3
 visibility_layer = 3
-position = Vector2(40, 216)
+position = Vector2(-8, 208)
 
 [node name="Tree7" parent="Garden/trees" unique_id=2139339045 instance=ExtResource("13_trceg")]
 light_mask = 3
 visibility_layer = 3
-position = Vector2(112, 216)
+position = Vector2(240, 152)
 
 [node name="Tree8" parent="Garden/trees" unique_id=1865286698 instance=ExtResource("13_trceg")]
 light_mask = 3
 visibility_layer = 3
-position = Vector2(112, 216)
+position = Vector2(64, 216)
 
 [node name="Tree9" parent="Garden/trees" unique_id=1709497974 instance=ExtResource("13_trceg")]
 light_mask = 3
 visibility_layer = 3
-position = Vector2(176, 192)
+position = Vector2(232, 208)
 
 [node name="Tree10" parent="Garden/trees" unique_id=1804361490 instance=ExtResource("13_trceg")]
 light_mask = 3
 visibility_layer = 3
-position = Vector2(0, 248)
+position = Vector2(16, 256)
 
 [node name="Tree11" parent="Garden/trees" unique_id=1803455463 instance=ExtResource("13_trceg")]
 light_mask = 3
 visibility_layer = 3
-position = Vector2(72, 248)
+position = Vector2(128, 216)
 
 [node name="Tree12" parent="Garden/trees" unique_id=1074450796 instance=ExtResource("13_trceg")]
 light_mask = 3
 visibility_layer = 3
-position = Vector2(160, 240)
+position = Vector2(192, 216)
 
 [node name="Tree13" parent="Garden/trees" unique_id=177083904 instance=ExtResource("13_trceg")]
 light_mask = 3
 visibility_layer = 3
-position = Vector2(120, 272)
+position = Vector2(160, 264)
